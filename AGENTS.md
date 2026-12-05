@@ -12,6 +12,9 @@ Protobase version as agent skills after `bun run protobase skill install`.
   in one.
 - Expand only, where possible: add tables, columns and indexes, and keep what the running app still reads. Rename or
   drop only when asked to, once nothing uses it.
+- A migration Protobase writes on an update, with `protobase migration` or `protobase auth migration`, is committed as
+  written, the `auth` schema's changes and the drops of Protobase's own records included: Protobase owns those objects
+  and orders their changes, and marks with `protobase:breaks-older-code` one the version before cannot restart on.
 - A member's own table gets a `user_id` and `.owner((r) => r.user_id)` with `.own` capabilities in `config/roles.ts`,
   like saved searches, favorites and notes: each member sees only their own rows.
 - Listings come from anywhere: keep text in any script, a postal code optional, and prices in the listing's
@@ -19,7 +22,8 @@ Protobase version as agent skills after `bun run protobase skill install`.
 
 ## Never touch
 
-- The `auth` key of `protobase.config.ts` and the `auth` schema: sign-in and accounts.
+- The `auth` key of `protobase.config.ts`, and the `auth` schema by hand: sign-in and accounts. Only the migrations
+  Protobase writes change the `auth` schema.
 - `.github/workflows/`.
 
 ## Scripts
