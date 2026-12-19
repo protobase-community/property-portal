@@ -188,7 +188,7 @@ Both photo fields store a `card` (800×600) and a `thumb` (96×96) WebP beside e
 ## Layout
 
 - `protobase.config.ts`: the app as one object: who has an account and what a new one is (`auth`), the jobs, the image library and the maps' layers.
-- `db/migrations/NNN_name.sql`: plain SQL, applied in order by `db/migrate.ts` and recorded in `public.schema_migrations`. The server never migrates.
+- `db/migrations/NNN_name.sql`: plain SQL, applied in order by `protobase migrate` (`db:migrate`) with the framework's own steps that `protobase.snapshot.json` records. The server never migrates.
 - `config/`: one folder per table (`data.ts`, `ui.ts`), the roles, the home page and the maps' aerial photo layers (`map-layers.ts`); `config/saved_searches/filter.ts` reads a search's filter against the listings. `config/roles.test.ts` checks who sees and writes what, `config/config.test.ts` runs the server's startup checks.
 - `jobs/`: the alert jobs, with the matching rule tested next to them.
 - `emails/`: the alert mails as React Email templates, tested next to them.
