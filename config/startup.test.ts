@@ -6,6 +6,10 @@ import { configExports, createAdmin } from '@protobase/server'
 import config from '../protobase.config'
 import * as portal from './index'
 import { roles } from './roles'
+import removeFavorite from '../functions/remove-favorite'
+
+// The app's API functions, which its flows call.
+const functions = { 'remove-favorite': removeFavorite }
 
 // Protobase's own check that each example starts (packages/cli/src/project/examples-admin.test.ts in
 // github.com/PrototeamHQ/protobase), run here against the pinned release: the app's admin API built from its config
@@ -37,6 +41,7 @@ describe('the app', () => {
         ...(userMenu && { userMenu }),
         bottomBars,
         subscriptions,
+        functions,
         db: {} as never,
         authenticate: () => {
           throw new Error('No requests in this test')

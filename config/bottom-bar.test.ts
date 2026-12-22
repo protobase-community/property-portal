@@ -3,6 +3,10 @@ import { configExports, createAdmin } from '@protobase/server'
 import { describe, expect, it } from 'vitest'
 import * as config from './index'
 import { roles } from './roles'
+import removeFavorite from '../functions/remove-favorite'
+
+// The app's API functions, which its flows call.
+const functions = { 'remove-favorite': removeFavorite }
 
 describe('the portal mobile bottom bars', () => {
   const { resources, views, pages, bottomBars } = configExports(config)
@@ -25,6 +29,6 @@ describe('the portal mobile bottom bars', () => {
   })
 
   it('fits the resources, pages and roles', () => {
-    expect(() => createAdmin({ resources, views, pages, bottomBars, db: {} as never, files: { secret: 'config-test-secret', sharp }, authenticate: () => { throw new Error('No requests in this test') }, options: { roles } })).not.toThrow()
+    expect(() => createAdmin({ resources, views, pages, bottomBars, functions, db: {} as never, files: { secret: 'config-test-secret', sharp }, authenticate: () => { throw new Error('No requests in this test') }, options: { roles } })).not.toThrow()
   })
 })
