@@ -28,12 +28,10 @@
     "dev": "protobase dev"
   },
   "dependencies": {
-    "react-email": "^6.11.1",
-    "sharp": "^0.35.5",
     "zod": "^4.6.5"
   },
   "devDependencies": {
-    "@protobase/types": "^0.172.0",
+    "@protobase/types": "^0.175.0",
     "vitest": "^5.0.3"
   }
 }
