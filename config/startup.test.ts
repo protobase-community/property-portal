@@ -2,7 +2,8 @@ import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadProjectAuth } from '@protobase/cli/auth'
-import { configExports, createAdmin } from '@protobase/server'
+import { createAdmin } from '@protobase/server'
+import { configExports } from '@protobase/server/config-exports'
 import config from '../protobase.config'
 import * as portal from './index'
 import { roles } from './roles'
@@ -33,8 +34,8 @@ describe('the app', () => {
     expect(config.auth, 'the app signs in with Better Auth').toBeDefined()
     const auth = await loadProjectAuth(root)
     const { resources, views, pages, userMenu, bottomBars, subscriptions } = configExports(portal)
-    expect(() =>
-      createAdmin({
+    expect(
+      await createAdmin({
         resources,
         views,
         pages,
@@ -50,6 +51,6 @@ describe('the app', () => {
         files: { sharp },
         options: { roles, ...(config.maps !== undefined && { maps: config.maps }) },
       }),
-    ).not.toThrow()
+    ).toBeDefined()
   }, 60_000)
 })
