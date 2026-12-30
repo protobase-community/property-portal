@@ -1,4 +1,4 @@
-import { hashPassword } from 'better-auth/crypto'
+import { loadProjectAuth } from '@protobase/cli/auth'
 import type { Db } from '../../db/connection'
 import { demoPassword } from '../builders/member'
 import { copyRows } from '../copy'
@@ -11,7 +11,8 @@ function* userRows(world: World) {
 
 // Only the demo accounts can sign in: they get a password, the generated members none.
 const accountRows = async (world: World) => {
-  const password = await hashPassword(demoPassword)
+  const auth = await loadProjectAuth(process.cwd())
+  const password = await (await auth.$context).password.hash(demoPassword)
   return world.users.filter((user) => user.demo).map((user) => row(`${user.id}-credential`, user.id, 'credential', user.id, password, iso(user.createdAt), iso(user.createdAt)))
 }
 
