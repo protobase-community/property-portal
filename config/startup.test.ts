@@ -1,5 +1,4 @@
 import { fileURLToPath } from 'node:url'
-import sharp from 'sharp'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadProjectAuth } from '@protobase/cli/auth'
 import { createAdmin } from '@protobase/server'
@@ -48,7 +47,6 @@ describe('the app', () => {
           throw new Error('No requests in this test')
         },
         auth,
-        files: { sharp },
         options: { roles, ...(config.maps !== undefined && { maps: config.maps }) },
       }),
     ).toBeDefined()

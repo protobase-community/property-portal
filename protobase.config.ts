@@ -30,8 +30,6 @@ export default defineConfig({
       timezone: 'Europe/Amsterdam',
     },
   },
-  // sharp makes the listing photos' variants and placeholders.
-  files: { images: 'sharp' },
   // The maps draw PROTOBASE_MAP_STYLE_URL and switch to aerial photos.
   maps: { layers: mapLayers },
 })

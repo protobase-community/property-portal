@@ -1,4 +1,3 @@
-import sharp from 'sharp'
 import { createAdmin } from '@protobase/server'
 import { configExports } from '@protobase/server/config-exports'
 import { describe, expect, it } from 'vitest'
@@ -30,6 +29,6 @@ describe('the portal mobile bottom bars', () => {
   })
 
   it('fits the resources, pages and roles', async () => {
-    expect(await createAdmin({ resources, views, pages, bottomBars, functions, db: {} as never, files: { secret: 'config-test-secret', sharp }, authenticate: () => { throw new Error('No requests in this test') }, options: { roles } })).toBeDefined()
+    expect(await createAdmin({ resources, views, pages, bottomBars, functions, db: {} as never, files: { secret: 'config-test-secret' }, authenticate: () => { throw new Error('No requests in this test') }, options: { roles } })).toBeDefined()
   })
 })

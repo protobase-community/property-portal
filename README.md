@@ -24,8 +24,9 @@ run every app; the app itself installs only its own libraries and test tools, an
 editor and `tsc` their types.
 
 ```sh
-bun add --global @protobase/cli@^0.172.0 typescript@^7.0.2
+bun add --global @protobase/cli@^0.175.0 typescript@^7.0.2
 bun install
+bun add --no-save sharp           # makes the photos' variants; the Protobase images have it
 bun run protobase skill install   # gives Claude Code, Codex and other agents the docs of this Protobase version
 bun run db:up                     # Postgres 18 in Docker on port 55435; creates .env from .env.example
 bun run db:migrate
@@ -44,7 +45,7 @@ installing them. After `bun run db:up`, on Linux or with Docker's host networkin
 ```sh
 docker run --rm -it --network host --user "$(id -u):$(id -g)" \
   -e HOME=/tmp -e BUN_INSTALL_CACHE_DIR=/tmp/bun-cache -v "$PWD:/workspace/app" -w /workspace/app \
-  ghcr.io/prototeamhq/protobase-dev:0.172.0 bash
+  ghcr.io/prototeamhq/protobase-dev:0.175.0 bash
 ```
 
 In that shell, run `bun install` first, which installs the test tools for the image's Linux, then `bun run test` or any
@@ -97,7 +98,7 @@ pushing.
 `config/<name>/data.ts` and its screens in `config/<name>/ui.ts`, all exported from `config/index.ts`, and
 `protobase dev` and `protobase serve` serve the API and the app from them.
 
-- Tested with Protobase **0.172.0**, and CI runs in the dev image of that release. The framework's code comes from the
+- Tested with Protobase **0.175.0**, and CI runs in the dev image of that release. The framework's code comes from the
   `protobase` command that runs the app, so a newer one within the range of `@protobase/types` in `package.json`
   updates the app with no change to its files. `tsconfig.json` extends the one in `@protobase/types`, and
   `protobase types` adds the app's own resource names. To move a copy of your own outside the range, install the new
@@ -190,7 +191,7 @@ Both maps have a switch to aerial photos ([Map layers](https://docs.protobase.ne
 
 Listings and their photos point at PNG files in the public file provider, such as `public:listings/house-3.png`. The seed draws them (`seed/photos/`, a few dozen houses, flats and rooms) into the public provider with [`storeFile`](https://docs.protobase.net/reference/files/#writing-files-from-a-seed), as the server finds it: `data/files/public` by default, where `protobase dev` and `serve` look, or what `PROTOBASE_FILES_PUBLIC` names, a folder or a bucket. Drawing them needs no network. An admin can upload real photos on a listing's page.
 
-Both photo fields store a `card` (800×600) and a `thumb` (96×96) WebP beside each image (`config/photo-variants.ts`) and its ThumbHash in `photo_placeholder` ([Image variants and placeholders](https://docs.protobase.net/reference/files/#image-variants-and-placeholders)): the cards show the `card` copy, tables the `thumb`, and each the blurred placeholder until the photo has loaded. The seed makes them for its own photos as an upload would. sharp makes them, passed in `protobase.config.ts`; `serve` builds a bundle that carries it for linux, so run `bun install --os='*' --cpu='*'` first to install its linux binaries, and serve the bundle on linux ([Native packages](https://docs.protobase.net/reference/cli/#native-packages)).
+Both photo fields store a `card` (800×600) and a `thumb` (96×96) WebP beside each image (`config/photo-variants.ts`) and its ThumbHash in `photo_placeholder` ([Image variants and placeholders](https://docs.protobase.net/reference/files/#image-variants-and-placeholders)): the cards show the `card` copy, tables the `thumb`, and each the blurred placeholder until the photo has loaded. The seed makes them for its own photos as an upload would. sharp makes them. The Protobase images have it, so `package.json` does not list it; anywhere else, install it where the app runs ([sharp](https://docs.protobase.net/reference/cli/#sharp)).
 
 ## Scales
 
